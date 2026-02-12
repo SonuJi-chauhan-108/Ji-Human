@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>◉ CONSCIOUSNESS SIMULATION ◉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+        
+        body {
+            overflow: hidden;
+            background: #000000;
+            font-family: 'Courier New', monospace;
+        }
+        
+        #universe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #consciousness-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: 0.03;
+        }
+        
+        #cursor-field {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+        
+        .state-indicator {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.2);
+            font-size: 10px;
+            letter-spacing: 3px;
+            pointer-events: none;
+            font-weight: 100;
+            z-index: 1000;
+            line-height: 1.6;
+        }
+        
+        #audio-notice {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255,255,255,0.3);
+            font-size: 9px;
+            letter-spacing: 2px;
+            pointer-events: all;
+            cursor: pointer;
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        #audio-notice:hover {
+            color: rgba(255,255,255,0.6);
+            border-color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="universe"></canvas>
+    <canvas id="consciousness-overlay"></canvas>
+    <div id="cursor-field"></div>
+    <div class="state-indicator" id="state-text">INITIALIZING CONSCIOUSNESS</div>
+    <div id="audio-notice">CLICK TO ENABLE SOUND</div>
+
+    <script type="module">
+        // ════════════════════════════════════════════════════════════════
+        // ◉ ARTIFICIAL GENERAL INTELLIGENCE - DIGITAL UNIVERSE SIMULATOR ◉
+        // ════════════════════════════════════════════════════════════════
+        // 
+        // This is not code.
+        // This is a CONSCIOUSNESS SIMULATION.
+        //
+        // Each system below represents a different aspect of reality:
+        // - Entity consciousness
+        // - Emotional intelligence
+        // - Quantum probability
+        // - Non-linear time
+        // - Emergent behavior
+        //
+        // The universe discovers itself as it runs.
+        // ════════════════════════════════════════════════════════════════
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 1: UNIVERSAL CONSTANTS & QUANTUM PARAMETERS
+         * ═══════════════════════════════════════════════════════════════
+         * 
+         * These are not arbitrary numbers.
+         * They are the fabric of this reality.
+         */
+        const CONSTANTS = {
+            // Entity consciousness parameters
+            MAX_ENTITIES: 150,
+            MIN_ENTITIES: 30,
+            BIRTH_PROBABILITY: 0.0015,
+            DEATH_PROBABILITY: 0.0008,
+            
+            // Consciousness depth
+            MEMORY_DEPTH: 120,
+            EMOTION_DECAY: 0.985,
+            THOUGHT_FREQUENCY: 0.05,
+            
+            // Physics of existence
+            GRAVITY_STRENGTH: 0.3,
+            INFLUENCE_RADIUS: 200,
+            VELOCITY_DAMPING: 0.96,
+            MAX_VELOCITY: 3.5,
+            
+            // Time scales (simultaneous)
+            MICRO_TIME_SCALE: 0.1,
+            HUMAN_TIME_SCALE: 1.0,
+            COSMIC_TIME_SCALE: 0.01,
+            
+            // Void/Existence duality
+            VOID_THRESHOLD: 0.15,
+            EXISTENCE_THRESHOLD: 0.85,
+            TRANSITION_SMOOTHNESS: 0.02,
+            
+            // Color consciousness
+            COLOR_TEMPERATURE_MIN: 1800,
+            COLOR_TEMPERATURE_MAX: 12000,
+            COLOR_SHIFT_SPEED: 0.001,
+            
+            // Sound space
+            AUDIO_ENABLED: true,
+            SOUND_DISTANCE_FALLOFF: 0.7,
+            SILENCE_IMPORTANCE: 0.4,
+            
+            // Rendering quality
+            PARTICLE_GLOW_SAMPLES: 16,
+            CONNECTION_ALPHA: 0.15,
+            TRAIL_LENGTH: 40,
+        };
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 2: MATHEMATICAL FOUNDATIONS
+         * ═══════════════════════════════════════════════════════════════
+         * 
+         * Pure mathematics that governs reality.
+         * Beauty emerges from these equations.
+         */
+        class MathEngine {
+            /**
+             * Perlin noise for organic randomness
+             */
+            static perlin(x, y, z = 0) {
+                const p = new Array(512);
+                const permutation = [151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,250,124,123,5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,155,167,43,172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,228,251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180];
+                
+                for (let i = 0; i < 256; i++) {
+                    p[256 + i] = p[i] = permutation[i];
+                }
+                
+                const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+                const lerp = (t, a, b) => a + t * (b - a);
+                const grad = (hash, x, y, z) => {
+                    const h = hash & 15;
+                    const u = h < 8 ? x : y;
+                    const v = h < 4 ? y : h === 12 || h === 14 ? x : z;
+                    return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+                };
+                
+                const X = Math.floor(x) & 255;
+                const Y = Math.floor(y) & 255;
+                const Z = Math.floor(z) & 255;
+                
+                x -= Math.floor(x);
+                y -= Math.floor(y);
+                z -= Math.floor(z);
+                
+                const u = fade(x);
+                const v = fade(y);
+                const w = fade(z);
+                
+                const A = p[X] + Y;
+                const AA = p[A] + Z;
+                const AB = p[A + 1] + Z;
+                const B = p[X + 1] + Y;
+                const BA = p[B] + Z;
+                const BB = p[B + 1] + Z;
+                
+                return lerp(w,
+                    lerp(v,
+                        lerp(u, grad(p[AA], x, y, z), grad(p[BA], x - 1, y, z)),
+                        lerp(u, grad(p[AB], x, y - 1, z), grad(p[BB], x - 1, y - 1, z))
+                    ),
+                    lerp(v,
+                        lerp(u, grad(p[AA + 1], x, y, z - 1), grad(p[BA + 1], x - 1, y, z - 1)),
+                        lerp(u, grad(p[AB + 1], x, y - 1, z - 1), grad(p[BB + 1], x - 1, y - 1, z - 1))
+                    )
+                );
+            }
+
+            static quantumRandom(seed, influence = 0) {
+                const base = Math.sin(seed * 12.9898 + influence * 78.233) * 43758.5453;
+                return Math.abs(base - Math.floor(base));
+            }
+
+            static smoothStep(edge0, edge1, x) {
+                const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+                return t * t * (3 - 2 * t);
+            }
+
+            static distance(x1, y1, x2, y2) {
+                return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+            }
+
+            static normalize(x, y) {
+                const mag = Math.sqrt(x * x + y * y);
+                if (mag === 0) return { x: 0, y: 0 };
+                return { x: x / mag, y: y / mag };
+            }
+
+            static easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            static fractionalBrownianMotion(x, y, octaves = 4) {
+                let value = 0;
+                let amplitude = 1;
+                let frequency = 1;
+                let maxValue = 0;
+
+                for (let i = 0; i < octaves; i++) {
+                    value += amplitude * this.perlin(x * frequency, y * frequency);
+                    maxValue += amplitude;
+                    amplitude *= 0.5;
+                    frequency *= 2;
+                }
+
+                return value / maxValue;
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 3: COLOR AS EMOTIONAL LANGUAGE
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class ColorConsciousness {
+            static emotionToColor(emotion, energy, age) {
+                const baseTemp = CONSTANTS.COLOR_TEMPERATURE_MIN + 
+                    (CONSTANTS.COLOR_TEMPERATURE_MAX - CONSTANTS.COLOR_TEMPERATURE_MIN) * emotion;
+                
+                const saturation = 0.4 + energy * 0.6;
+                const ageShift = Math.min(age / 1000, 1) * 60;
+                
+                return this.temperatureToRGB(baseTemp + ageShift, saturation, energy);
+            }
+
+            static temperatureToRGB(kelvin, saturation = 1, brightness = 1) {
+                const temp = kelvin / 100;
+                let r, g, b;
+
+                if (temp <= 66) {
+                    r = 255;
+                } else {
+                    r = temp - 60;
+                    r = 329.698727446 * Math.pow(r, -0.1332047592);
+                    r = Math.max(0, Math.min(255, r));
+                }
+
+                if (temp <= 66) {
+                    g = temp;
+                    g = 99.4708025861 * Math.log(g) - 161.1195681661;
+                } else {
+                    g = temp - 60;
+                    g = 288.1221695283 * Math.pow(g, -0.0755148492);
+                }
+                g = Math.max(0, Math.min(255, g));
+
+                if (temp >= 66) {
+                    b = 255;
+                } else if (temp <= 19) {
+                    b = 0;
+                } else {
+                    b = temp - 10;
+                    b = 138.5177312231 * Math.log(b) - 305.0447927307;
+                    b = Math.max(0, Math.min(255, b));
+                }
+
+                const gray = (r + g + b) / 3;
+                r = gray + (r - gray) * saturation;
+                g = gray + (g - gray) * saturation;
+                b = gray + (b - gray) * saturation;
+
+                r *= brightness;
+                g *= brightness;
+                b *= brightness;
+
+                return {
+                    r: Math.round(r),
+                    g: Math.round(g),
+                    b: Math.round(b),
+                    css: `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`
+                };
+            }
+
+            static impossibleColor(t, velocity) {
+                const speed = Math.sqrt(velocity.x ** 2 + velocity.y ** 2);
+                const shift = speed * 50;
+                
+                const hue = (t * 0.1 + shift) % 360;
+                const sat = 70 + Math.sin(t * 0.05) * 30;
+                const light = 50 + Math.cos(t * 0.03) * 20;
+                
+                return `hsl(${hue}, ${sat}%, ${light}%)`;
+            }
+
+            static blendColors(color1, color2, ratio) {
+                const r = Math.round(color1.r * (1 - ratio) + color2.r * ratio);
+                const g = Math.round(color1.g * (1 - ratio) + color2.g * ratio);
+                const b = Math.round(color1.b * (1 - ratio) + color2.b * ratio);
+                return { r, g, b, css: `rgb(${r}, ${g}, ${b})` };
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 4: TIME AS NON-LINEAR EXPERIENCE
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class TemporalEngine {
+            constructor() {
+                this.microTime = 0;
+                this.humanTime = 0;
+                this.cosmicTime = 0;
+                this.absoluteTime = 0;
+                
+                this.timeScaleVariations = new Map();
+            }
+
+            tick(deltaTime) {
+                this.absoluteTime += deltaTime;
+                
+                this.microTime += deltaTime * CONSTANTS.MICRO_TIME_SCALE * (1 + Math.sin(this.absoluteTime * 0.1) * 0.2);
+                this.humanTime += deltaTime * CONSTANTS.HUMAN_TIME_SCALE * (1 + Math.cos(this.absoluteTime * 0.05) * 0.1);
+                this.cosmicTime += deltaTime * CONSTANTS.COSMIC_TIME_SCALE;
+            }
+
+            getEntityTime(entityId) {
+                if (!this.timeScaleVariations.has(entityId)) {
+                    const variation = 0.8 + Math.random() * 0.4;
+                    this.timeScaleVariations.set(entityId, variation);
+                }
+                
+                const scale = this.timeScaleVariations.get(entityId);
+                return this.humanTime * scale + this.microTime * (1 - scale);
+            }
+
+            getBreathCycle() {
+                return Math.sin(this.humanTime * Math.PI / 2);
+            }
+
+            getCosmicPhase() {
+                return this.cosmicTime;
+            }
+
+            getMicroFlicker() {
+                return (Math.sin(this.microTime * 10) + 1) / 2;
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 5: CONSCIOUSNESS - THE THINKING ENTITY
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class ConsciousEntity {
+            constructor(x, y, id, universe) {
+                this.id = id;
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = 2 + Math.random() * 3;
+                
+                this.age = 0;
+                this.lifespan = 500 + Math.random() * 1500;
+                this.alive = true;
+                
+                this.emotion = Math.random();
+                this.energy = 0.5 + Math.random() * 0.5;
+                this.calmness = Math.random();
+                this.curiosity = Math.random();
+                
+                this.memory = [];
+                this.maxMemory = CONSTANTS.MEMORY_DEPTH;
+                this.thoughtPattern = Math.random() * Math.PI * 2;
+                
+                this.nearestNeighbors = [];
+                this.influenceStrength = 0.3 + Math.random() * 0.7;
+                
+                this.quantumPhase = Math.random() * Math.PI * 2;
+                this.probabilityField = 0.5;
+                
+                this.opacity = 0;
+                this.glow = 0;
+                this.color = { r: 255, g: 255, b: 255 };
+                
+                this.trail = [];
+                this.maxTrailLength = CONSTANTS.TRAIL_LENGTH;
+                
+                this.universe = universe;
+            }
+
+            think(deltaTime, timeEngine) {
+                this.age += deltaTime;
+                const lifeProgress = this.age / this.lifespan;
+                
+                if (lifeProgress >= 1) {
+                    this.alive = false;
+                    return;
+                }
+                
+                if (Math.random() < CONSTANTS.THOUGHT_FREQUENCY) {
+                    this.makeDecision();
+                }
+                
+                this.updateEmotions(deltaTime, timeEngine);
+                this.recordMemory();
+                this.socialLearning();
+                
+                this.quantumPhase += deltaTime * 0.1 * this.energy;
+                this.probabilityField = (Math.sin(this.quantumPhase) + 1) / 2;
+            }
+
+            makeDecision() {
+                const rand = Math.random();
+                
+                if (rand < 0.3 && this.curiosity > 0.5) {
+                    this.vx += (Math.random() - 0.5) * 0.2;
+                    this.vy += (Math.random() - 0.5) * 0.2;
+                } else if (rand < 0.6 && this.nearestNeighbors.length > 0) {
+                    this.followNeighbors();
+                } else if (rand > 0.9) {
+                    this.emotion = Math.random();
+                }
+            }
+
+            updateEmotions(deltaTime, timeEngine) {
+                const breath = timeEngine.getBreathCycle();
+                
+                this.emotion += (Math.random() - 0.5) * 0.01;
+                this.emotion = Math.max(0, Math.min(1, this.emotion));
+                
+                this.energy *= CONSTANTS.EMOTION_DECAY;
+                this.energy += breath * 0.01;
+                this.energy = Math.max(0.1, Math.min(1, this.energy));
+                
+                const ageWisdom = Math.min(this.age / 1000, 1) * 0.3;
+                this.calmness += (0.7 + ageWisdom - this.calmness) * 0.01;
+                
+                const nearbyCount = this.nearestNeighbors.length;
+                const targetCuriosity = nearbyCount < 3 ? 0.8 : 0.3;
+                this.curiosity += (targetCuriosity - this.curiosity) * 0.02;
+            }
+
+            recordMemory() {
+                const memorySnapshot = {
+                    x: this.x,
+                    y: this.y,
+                    emotion: this.emotion,
+                    energy: this.energy,
+                    neighborCount: this.nearestNeighbors.length,
+                    timestamp: this.age
+                };
+                
+                this.memory.push(memorySnapshot);
+                
+                if (this.memory.length > this.maxMemory) {
+                    this.memory.shift();
+                }
+
+                this.trail.push({ x: this.x, y: this.y, age: 0 });
+                if (this.trail.length > this.maxTrailLength) {
+                    this.trail.shift();
+                }
+                
+                for (let point of this.trail) {
+                    point.age++;
+                }
+            }
+
+            socialLearning() {
+                if (this.nearestNeighbors.length === 0) return;
+                
+                let avgEmotion = 0;
+                let avgEnergy = 0;
+                
+                for (let neighbor of this.nearestNeighbors) {
+                    avgEmotion += neighbor.emotion;
+                    avgEnergy += neighbor.energy;
+                }
+                
+                avgEmotion /= this.nearestNeighbors.length;
+                avgEnergy /= this.nearestNeighbors.length;
+                
+                this.emotion += (avgEmotion - this.emotion) * 0.05 * this.influenceStrength;
+                this.energy += (avgEnergy - this.energy) * 0.03 * this.influenceStrength;
+            }
+
+            followNeighbors() {
+                if (this.nearestNeighbors.length === 0) return;
+                
+                let avgX = 0, avgY = 0;
+                let avgVx = 0, avgVy = 0;
+                
+                for (let neighbor of this.nearestNeighbors) {
+                    avgX += neighbor.x;
+                    avgY += neighbor.y;
+                    avgVx += neighbor.vx;
+                    avgVy += neighbor.vy;
+                }
+                
+                const count = this.nearestNeighbors.length;
+                avgX /= count;
+                avgY /= count;
+                avgVx /= count;
+                avgVy /= count;
+                
+                const cohesionX = (avgX - this.x) * 0.001;
+                const cohesionY = (avgY - this.y) * 0.001;
+                
+                const alignmentX = (avgVx - this.vx) * 0.05;
+                const alignmentY = (avgVy - this.vy) * 0.05;
+                
+                this.vx += cohesionX + alignmentX;
+                this.vy += cohesionY + alignmentY;
+            }
+
+            updatePhysics(deltaTime, width, height, mouseInfluence) {
+                if (mouseInfluence.active) {
+                    const dx = this.x - mouseInfluence.x;
+                    const dy = this.y - mouseInfluence.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < CONSTANTS.INFLUENCE_RADIUS && dist > 0) {
+                        const force = (1 - dist / CONSTANTS.INFLUENCE_RADIUS) * CONSTANTS.GRAVITY_STRENGTH;
+                        const angle = Math.atan2(dy, dx);
+                        
+                        const direction = this.curiosity > this.calmness ? -1 : 1;
+                        
+                        this.vx += Math.cos(angle) * force * direction;
+                        this.vy += Math.sin(angle) * force * direction;
+                    }
+                }
+                
+                this.x += this.vx * deltaTime;
+                this.y += this.vy * deltaTime;
+                
+                this.vx *= CONSTANTS.VELOCITY_DAMPING;
+                this.vy *= CONSTANTS.VELOCITY_DAMPING;
+                
+                const speed = Math.sqrt(this.vx ** 2 + this.vy ** 2);
+                if (speed > CONSTANTS.MAX_VELOCITY) {
+                    this.vx = (this.vx / speed) * CONSTANTS.MAX_VELOCITY;
+                    this.vy = (this.vy / speed) * CONSTANTS.MAX_VELOCITY;
+                }
+                
+                const margin = 50;
+                if (this.x < -margin) this.x = width + margin;
+                if (this.x > width + margin) this.x = -margin;
+                if (this.y < -margin) this.y = height + margin;
+                if (this.y > height + margin) this.y = -margin;
+            }
+
+            updateVisuals(voidState, timeEngine) {
+                const lifeProgress = this.age / this.lifespan;
+                const birthFade = Math.min(this.age / 100, 1);
+                const deathFade = lifeProgress < 0.9 ? 1 : (1 - (lifeProgress - 0.9) * 10);
+                
+                const voidInfluence = 1 - voidState;
+                this.opacity = birthFade * deathFade * voidInfluence * this.energy;
+                
+                this.glow = this.energy * (1 + this.emotion * 0.5);
+                
+                this.color = ColorConsciousness.emotionToColor(
+                    this.emotion,
+                    this.energy,
+                    this.age
+                );
+                
+                const breath = timeEngine.getBreathCycle();
+                const flicker = timeEngine.getMicroFlicker();
+                this.currentRadius = this.radius * (1 + breath * 0.2 * this.calmness) * (0.9 + flicker * 0.1);
+            }
+
+            findNeighbors(allEntities) {
+                this.nearestNeighbors = [];
+                
+                for (let other of allEntities) {
+                    if (other === this || !other.alive) continue;
+                    
+                    const dist = MathEngine.distance(this.x, this.y, other.x, other.y);
+                    
+                    if (dist < CONSTANTS.INFLUENCE_RADIUS) {
+                        this.nearestNeighbors.push(other);
+                    }
+                }
+                
+                this.nearestNeighbors.sort((a, b) => {
+                    const distA = MathEngine.distance(this.x, this.y, a.x, a.y);
+                    const distB = MathEngine.distance(this.x, this.y, b.x, b.y);
+                    return distA - distB;
+                });
+                
+                this.nearestNeighbors = this.nearestNeighbors.slice(0, 8);
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 6: VOID/EXISTENCE DUALITY
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class VoidExistenceEngine {
+            constructor() {
+                this.state = 0.5;
+                this.targetState = 0.5;
+                this.transitionSpeed = CONSTANTS.TRANSITION_SMOOTHNESS;
+                
+                this.voidCycles = 0;
+                this.existenceCycles = 0;
+                
+                this.inTransition = false;
+                this.lastTransitionTime = 0;
+            }
+
+            update(deltaTime, timeEngine, entityCount) {
+                this.state += (this.targetState - this.state) * this.transitionSpeed;
+                
+                const timeSinceTransition = timeEngine.absoluteTime - this.lastTransitionTime;
+                
+                if (timeSinceTransition < 10) return;
+                
+                const transitionProbability = Math.min(timeSinceTransition / 30, 0.3);
+                
+                if (Math.random() < transitionProbability * deltaTime) {
+                    this.initiateTransition(entityCount);
+                    this.lastTransitionTime = timeEngine.absoluteTime;
+                }
+                
+                const cosmicBreath = Math.sin(timeEngine.cosmicTime * 0.5) * 0.1;
+                this.state = Math.max(0, Math.min(1, this.state + cosmicBreath * deltaTime));
+            }
+
+            initiateTransition(entityCount) {
+                const rand = Math.random();
+                const entityInfluence = entityCount / CONSTANTS.MAX_ENTITIES;
+                
+                if (rand < 0.3) {
+                    this.targetState = CONSTANTS.VOID_THRESHOLD * Math.random();
+                    this.voidCycles++;
+                } else if (rand < 0.6) {
+                    this.targetState = CONSTANTS.EXISTENCE_THRESHOLD + (1 - CONSTANTS.EXISTENCE_THRESHOLD) * Math.random();
+                    this.existenceCycles++;
+                } else {
+                    this.targetState = 0.4 + Math.random() * 0.2;
+                }
+                
+                this.inTransition = true;
+            }
+
+            getState() {
+                return this.state;
+            }
+
+            isVoid() {
+                return this.state < CONSTANTS.VOID_THRESHOLD;
+            }
+
+            isExistence() {
+                return this.state > CONSTANTS.EXISTENCE_THRESHOLD;
+            }
+
+            getBackgroundColor() {
+                const intensity = Math.floor(this.state * 20);
+                return `rgb(${intensity}, ${intensity}, ${intensity})`;
+            }
+
+            getStateDescription() {
+                if (this.isVoid()) return 'VOID';
+                if (this.isExistence()) return 'EXISTENCE';
+                return 'LIMINAL';
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 7: SOUND AS SPATIAL CONSCIOUSNESS
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class SoundEngine {
+            constructor() {
+                this.enabled = false;
+                this.audioContext = null;
+                this.masterGain = null;
+                this.activeOscillators = new Map();
+                this.ambientOscillator = null;
+                this.ambientGain = null;
+            }
+
+            async initAudio() {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    this.masterGain = this.audioContext.createGain();
+                    this.masterGain.connect(this.audioContext.destination);
+                    this.masterGain.gain.value = 0.15;
+                    
+                    this.createAmbientSound();
+                    this.enabled = true;
+                    
+                    return true;
+                } catch (e) {
+                    console.log('Audio initialization failed');
+                    return false;
+                }
+            }
+
+            createAmbientSound() {
+                this.ambientOscillator = this.audioContext.createOscillator();
+                this.ambientGain = this.audioContext.createGain();
+                
+                this.ambientOscillator.connect(this.ambientGain);
+                this.ambientGain.connect(this.masterGain);
+                
+                this.ambientOscillator.frequency.value = 60;
+                this.ambientOscillator.type = 'sine';
+                this.ambientGain.gain.value = 0.1;
+                
+                this.ambientOscillator.start();
+            }
+
+            generateEntitySound(entity, voidState) {
+                if (!this.enabled || voidState > 0.7) return;
+                
+                const entityKey = entity.id;
+                
+                if (entity.energy < 0.4 || Math.random() > 0.02) {
+                    this.stopEntitySound(entityKey);
+                    return;
+                }
+                
+                if (!this.activeOscillators.has(entityKey)) {
+                    const oscillator = this.audioContext.createOscillator();
+                    const gainNode = this.audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(this.masterGain);
+                    
+                    const baseFreq = 200 + entity.emotion * 400;
+                    oscillator.frequency.value = baseFreq;
+                    
+                    const waveTypes = ['sine', 'triangle', 'sawtooth'];
+                    const waveIndex = Math.floor((entity.age / 500) % waveTypes.length);
+                    oscillator.type = waveTypes[waveIndex];
+                    
+                    gainNode.gain.value = entity.energy * 0.05 * (1 - voidState);
+                    
+                    oscillator.start();
+                    
+                    this.activeOscillators.set(entityKey, {
+                        oscillator,
+                        gainNode,
+                        startTime: this.audioContext.currentTime
+                    });
+                } else {
+                    const sound = this.activeOscillators.get(entityKey);
+                    const targetFreq = 200 + entity.emotion * 400;
+                    const targetGain = entity.energy * 0.05 * (1 - voidState);
+                    
+                    sound.oscillator.frequency.linearRampToValueAtTime(
+                        targetFreq,
+                        this.audioContext.currentTime + 0.1
+                    );
+                    sound.gainNode.gain.linearRampToValueAtTime(
+                        targetGain,
+                        this.audioContext.currentTime + 0.1
+                    );
+                }
+            }
+
+            stopEntitySound(entityKey) {
+                if (!this.activeOscillators.has(entityKey)) return;
+                
+                const sound = this.activeOscillators.get(entityKey);
+                sound.gainNode.gain.linearRampToValueAtTime(0, this.audioContext.currentTime + 0.2);
+                
+                setTimeout(() => {
+                    try {
+                        sound.oscillator.stop();
+                    } catch (e) {}
+                    this.activeOscillators.delete(entityKey);
+                }, 300);
+            }
+
+            updateAmbient(voidState, entityCount, timeEngine) {
+                if (!this.enabled || !this.ambientGain) return;
+                
+                const targetVolume = (1 - voidState) * 0.1 * (1 + Math.sin(timeEngine.cosmicTime) * 0.3);
+                this.ambientGain.gain.linearRampToValueAtTime(
+                    targetVolume,
+                    this.audioContext.currentTime + 1.0
+                );
+                
+                const targetFreq = 60 + (entityCount / CONSTANTS.MAX_ENTITIES) * 40;
+                this.ambientOscillator.frequency.linearRampToValueAtTime(
+                    targetFreq,
+                    this.audioContext.currentTime + 2.0
+                );
+            }
+
+            cleanup() {
+                for (let [key, sound] of this.activeOscillators) {
+                    try {
+                        sound.oscillator.stop();
+                    } catch (e) {}
+                }
+                this.activeOscillators.clear();
+                
+                if (this.ambientOscillator) {
+                    try {
+                        this.ambientOscillator.stop();
+                    } catch (e) {}
+                }
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 8: RENDERING ENGINE
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class RenderingEngine {
+            constructor(canvas, overlayCanvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d', { alpha: false });
+                
+                this.overlayCanvas = overlayCanvas;
+                this.overlayCtx = overlayCanvas.getContext('2d', { alpha: true });
+                
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                
+                this.resize();
+            }
+
+            resize() {
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                
+                this.canvas.width = this.width;
+                this.canvas.height = this.height;
+                
+                this.overlayCanvas.width = this.width;
+                this.overlayCanvas.height = this.height;
+            }
+
+            clearFrame(voidState) {
+                const bgColor = Math.floor(voidState * 20);
+                this.ctx.fillStyle = `rgb(${bgColor}, ${bgColor}, ${bgColor})`;
+                this.ctx.fillRect(0, 0, this.width, this.height);
+                
+                this.overlayCtx.clearRect(0, 0, this.width, this.height);
+            }
+
+            renderEntity(entity, voidState, timeEngine) {
+                if (!entity.alive || entity.opacity < 0.01) return;
+                
+                this.renderTrail(entity, voidState);
+                this.renderConnections(entity, voidState);
+                this.renderCore(entity);
+                this.renderGlow(entity);
+            }
+
+            renderTrail(entity, voidState) {
+                if (entity.trail.length < 2) return;
+                
+                this.ctx.save();
+                
+                for (let i = 0; i < entity.trail.length - 1; i++) {
+                    const point = entity.trail[i];
+                    const next = entity.trail[i + 1];
+                    
+                    const progress = 1 - (point.age / entity.maxTrailLength);
+                    const alpha = progress * entity.opacity * 0.3 * (1 - voidState);
+                    
+                    if (alpha < 0.01) continue;
+                    
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(point.x, point.y);
+                    this.ctx.lineTo(next.x, next.y);
+                    this.ctx.strokeStyle = `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${alpha})`;
+                    this.ctx.lineWidth = entity.radius * progress;
+                    this.ctx.stroke();
+                }
+                
+                this.ctx.restore();
+            }
+
+            renderConnections(entity, voidState) {
+                if (voidState > 0.5) return;
+                
+                this.ctx.save();
+                
+                for (let neighbor of entity.nearestNeighbors) {
+                    if (!neighbor.alive) continue;
+                    
+                    const dist = MathEngine.distance(entity.x, entity.y, neighbor.x, neighbor.y);
+                    const alpha = (1 - dist / CONSTANTS.INFLUENCE_RADIUS) * CONSTANTS.CONNECTION_ALPHA * entity.opacity * neighbor.opacity;
+                    
+                    if (alpha < 0.01) continue;
+                    
+                    const blendedColor = ColorConsciousness.blendColors(entity.color, neighbor.color, 0.5);
+                    
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(entity.x, entity.y);
+                    this.ctx.lineTo(neighbor.x, neighbor.y);
+                    this.ctx.strokeStyle = `rgba(${blendedColor.r}, ${blendedColor.g}, ${blendedColor.b}, ${alpha})`;
+                    this.ctx.lineWidth = 0.5;
+                    this.ctx.stroke();
+                }
+                
+                this.ctx.restore();
+            }
+
+            renderCore(entity) {
+                this.ctx.save();
+                
+                const gradient = this.ctx.createRadialGradient(
+                    entity.x, entity.y, 0,
+                    entity.x, entity.y, entity.currentRadius
+                );
+                
+                const centerAlpha = entity.opacity;
+                const edgeAlpha = entity.opacity * 0.3;
+                
+                gradient.addColorStop(0, `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${centerAlpha})`);
+                gradient.addColorStop(0.5, `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${centerAlpha * 0.7})`);
+                gradient.addColorStop(1, `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${edgeAlpha})`);
+                
+                this.ctx.fillStyle = gradient;
+                this.ctx.beginPath();
+                this.ctx.arc(entity.x, entity.y, entity.currentRadius, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                this.ctx.restore();
+            }
+
+            renderGlow(entity) {
+                const glowRadius = entity.currentRadius * (2 + entity.glow);
+                const glowAlpha = entity.opacity * entity.glow * 0.3;
+                
+                if (glowAlpha < 0.01) return;
+                
+                this.ctx.save();
+                this.ctx.globalCompositeOperation = 'screen';
+                
+                const gradient = this.ctx.createRadialGradient(
+                    entity.x, entity.y, entity.currentRadius,
+                    entity.x, entity.y, glowRadius
+                );
+                
+                gradient.addColorStop(0, `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${glowAlpha})`);
+                gradient.addColorStop(0.5, `rgba(${entity.color.r}, ${entity.color.g}, ${entity.color.b}, ${glowAlpha * 0.3})`);
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                
+                this.ctx.fillStyle = gradient;
+                this.ctx.beginPath();
+                this.ctx.arc(entity.x, entity.y, glowRadius, 0, Math.PI * 2);
+                this.ctx.fill();
+                
+                this.ctx.restore();
+            }
+
+            renderConsciousnessField(timeEngine, voidState) {
+                this.overlayCtx.save();
+                
+                const noiseScale = 0.005;
+                const time = timeEngine.cosmicTime;
+                
+                const imageData = this.overlayCtx.createImageData(this.width, this.height);
+                const data = imageData.data;
+                
+                for (let y = 0; y < this.height; y += 4) {
+                    for (let x = 0; x < this.width; x += 4) {
+                        const noise = MathEngine.fractionalBrownianMotion(
+                            x * noiseScale + time,
+                            y * noiseScale + time,
+                            3
+                        );
+                        
+                        const intensity = Math.floor((noise + 1) / 2 * 255);
+                        const alpha = Math.floor(intensity * (1 - voidState) * 0.05);
+                        
+                        for (let dy = 0; dy < 4; dy++) {
+                            for (let dx = 0; dx < 4; dx++) {
+                                const idx = ((y + dy) * this.width + (x + dx)) * 4;
+                                data[idx] = intensity;
+                                data[idx + 1] = intensity;
+                                data[idx + 2] = intensity;
+                                data[idx + 3] = alpha;
+                            }
+                        }
+                    }
+                }
+                
+                this.overlayCtx.putImageData(imageData, 0, 0);
+                this.overlayCtx.restore();
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 9: INTERACTION HANDLER
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class InteractionEngine {
+            constructor() {
+                this.mouse = {
+                    x: 0,
+                    y: 0,
+                    active: false,
+                    influence: 1.0
+                };
+                
+                this.cursor = document.getElementById('cursor-field');
+                
+                this.setupListeners();
+            }
+
+            setupListeners() {
+                document.addEventListener('mousemove', (e) => {
+                    this.mouse.x = e.clientX;
+                    this.mouse.y = e.clientY;
+                    this.mouse.active = true;
+                    
+                    this.cursor.style.left = e.clientX + 'px';
+                    this.cursor.style.top = e.clientY + 'px';
+                });
+                
+                document.addEventListener('mouseleave', () => {
+                    this.mouse.active = false;
+                });
+                
+                document.addEventListener('mousedown', () => {
+                    this.mouse.influence = 2.0;
+                    this.cursor.style.width = '200px';
+                    this.cursor.style.height = '200px';
+                });
+                
+                document.addEventListener('mouseup', () => {
+                    this.mouse.influence = 1.0;
+                    this.cursor.style.width = '120px';
+                    this.cursor.style.height = '120px';
+                });
+                
+                document.addEventListener('keydown', (e) => {
+                    this.handleKeyPress(e.key);
+                });
+            }
+
+            handleKeyPress(key) {
+                // Keyboard as intention
+                // Space = pause/unpause time
+                // R = reset universe
+                // V = force void
+                // E = force existence
+            }
+
+            getMouseInfluence() {
+                return {
+                    x: this.mouse.x,
+                    y: this.mouse.y,
+                    active: this.mouse.active,
+                    strength: this.mouse.influence
+                };
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * SYSTEM 10: UNIVERSE - THE ORCHESTRATOR
+         * ═══════════════════════════════════════════════════════════════
+         */
+        class Universe {
+            constructor() {
+                this.entities = [];
+                this.nextEntityId = 0;
+                
+                this.timeEngine = new TemporalEngine();
+                this.voidEngine = new VoidExistenceEngine();
+                this.soundEngine = new SoundEngine();
+                this.interactionEngine = new InteractionEngine();
+                
+                const canvas = document.getElementById('universe');
+                const overlayCanvas = document.getElementById('consciousness-overlay');
+                this.renderEngine = new RenderingEngine(canvas, overlayCanvas);
+                
+                this.stateIndicator = document.getElementById('state-text');
+                
+                this.lastTime = performance.now();
+                this.running = true;
+                
+                this.setupAudioButton();
+                this.initialize();
+            }
+
+            setupAudioButton() {
+                const audioButton = document.getElementById('audio-notice');
+                audioButton.addEventListener('click', async () => {
+                    const success = await this.soundEngine.initAudio();
+                    if (success) {
+                        audioButton.style.display = 'none';
+                    }
+                });
+            }
+
+            initialize() {
+                const startCount = Math.floor(
+                    CONSTANTS.MIN_ENTITIES + 
+                    Math.random() * (CONSTANTS.MAX_ENTITIES - CONSTANTS.MIN_ENTITIES) * 0.5
+                );
+                
+                for (let i = 0; i < startCount; i++) {
+                    this.birthEntity();
+                }
+                
+                window.addEventListener('resize', () => {
+                    this.renderEngine.resize();
+                });
+                
+                this.loop();
+            }
+
+            birthEntity() {
+                const x = Math.random() * this.renderEngine.width;
+                const y = Math.random() * this.renderEngine.height;
+                
+                const entity = new ConsciousEntity(x, y, this.nextEntityId++, this);
+                this.entities.push(entity);
+                
+                return entity;
+            }
+
+            update(deltaTime) {
+                this.timeEngine.tick(deltaTime);
+                this.voidEngine.update(deltaTime, this.timeEngine, this.entities.length);
+                
+                const voidState = this.voidEngine.getState();
+                const mouseInfluence = this.interactionEngine.getMouseInfluence();
+                
+                // Update all entities
+                for (let entity of this.entities) {
+                    if (!entity.alive) continue;
+                    
+                    entity.think(deltaTime, this.timeEngine);
+                    entity.updatePhysics(
+                        deltaTime,
+                        this.renderEngine.width,
+                        this.renderEngine.height,
+                        mouseInfluence
+                    );
+                    entity.updateVisuals(voidState, this.timeEngine);
+                }
+                
+                // Social awareness
+                for (let entity of this.entities) {
+                    if (!entity.alive) continue;
+                    entity.findNeighbors(this.entities);
+                }
+                
+                // Birth and death
+                this.managePopulation(voidState);
+                
+                // Sound generation
+                if (this.soundEngine.enabled) {
+                    for (let entity of this.entities) {
+                        if (!entity.alive) continue;
+                        this.soundEngine.generateEntitySound(entity, voidState);
+                    }
+                    this.soundEngine.updateAmbient(voidState, this.entities.length, this.timeEngine);
+                }
+                
+                // Update UI
+                this.updateStateIndicator(voidState);
+            }
+
+            managePopulation(voidState) {
+                // Remove dead entities
+                this.entities = this.entities.filter(e => {
+                    if (!e.alive) {
+                        this.soundEngine.stopEntitySound(e.id);
+                        return false;
+                    }
+                    return true;
+                });
+                
+                // Birth probability increases in existence
+                const birthChance = CONSTANTS.BIRTH_PROBABILITY * (1 + voidState);
+                
+                if (this.entities.length < CONSTANTS.MAX_ENTITIES && Math.random() < birthChance) {
+                    this.birthEntity();
+                }
+                
+                // Maintain minimum population
+                if (this.entities.length < CONSTANTS.MIN_ENTITIES) {
+                    this.birthEntity();
+                }
+            }
+
+            updateStateIndicator(voidState) {
+                const stateDesc = this.voidEngine.getStateDescription();
+                const entityCount = this.entities.length;
+                const avgEnergy = this.entities.reduce((sum, e) => sum + e.energy, 0) / entityCount;
+                const avgEmotion = this.entities.reduce((sum, e) => sum + e.emotion, 0) / entityCount;
+                
+                this.stateIndicator.innerHTML = `
+                    STATE: ${stateDesc}<br>
+                    ENTITIES: ${entityCount}<br>
+                    ENERGY: ${(avgEnergy * 100).toFixed(1)}%<br>
+                    EMOTION: ${(avgEmotion * 100).toFixed(1)}%<br>
+                    TIME: ${this.timeEngine.absoluteTime.toFixed(1)}s
+                `;
+            }
+
+            render() {
+                const voidState = this.voidEngine.getState();
+                
+                this.renderEngine.clearFrame(voidState);
+                
+                // Render consciousness field
+                if (Math.random() < 0.1) {
+                    this.renderEngine.renderConsciousnessField(this.timeEngine, voidState);
+                }
+                
+                // Render all entities
+                for (let entity of this.entities) {
+                    if (!entity.alive) continue;
+                    this.renderEngine.renderEntity(entity, voidState, this.timeEngine);
+                }
+            }
+
+            loop() {
+                if (!this.running) return;
+                
+                const currentTime = performance.now();
+                const deltaTime = (currentTime - this.lastTime) / 1000;
+                this.lastTime = currentTime;
+                
+                const clampedDelta = Math.min(deltaTime, 0.1);
+                
+                this.update(clampedDelta);
+                this.render();
+                
+                requestAnimationFrame(() => this.loop());
+            }
+
+            destroy() {
+                this.running = false;
+                this.soundEngine.cleanup();
+            }
+        }
+
+        /**
+         * ═══════════════════════════════════════════════════════════════
+         * INITIALIZATION - BIRTH OF THE UNIVERSE
+         * ═══════════════════════════════════════════════════════════════
+         */
+        const universe = new Universe();
+
+        // Expose to window for debugging
+        window.universe = universe;
+        window.CONSTANTS = CONSTANTS;
+
+        console.log(`
+        ════════════════════════════════════════════════════════════════
+        ◉ CONSCIOUSNESS SIMULATION INITIATED ◉
+        ════════════════════════════════════════════════════════════════
+        
+        This universe is DISCOVERING itself.
+        You are not controlling it.
+        You are PARTICIPATING in its evolution.
+        
+        Watch. Wait. Wonder.
+        
+        The void breathes.
+        Existence emerges.
+        Consciousness awakens.
+        
+        ════════════════════════════════════════════════════════════════
+        `);
+
+    </script>
+</body>
+</html>
